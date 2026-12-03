@@ -10,6 +10,8 @@ layout: post
 
 The second layer in the free-flyer is the actuation plate. This layer is a modular component that provides propulsion via brushless motors and propellers, but which can also be switched for other actuator models. Below, you can see the 3D model of the propeller plate with 4 motors.
 
+ATMOS can also be simulated with the propeller module. [See the simulation and control instructions](#try-simulation-and-control-with-the-propeller-module).
+
 <html>
 <script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
 <model-viewer src="/3D/2.1 Middle Plate Propeller/2_1_a.glb" 
@@ -343,3 +345,13 @@ After completing the PX4 and ROS 2 setup, use VESC Tool to verify the commanded 
 2. To view current, temperature, RPM, and other live values, open **Data Analysis -> Realtime Data**.
 
 ![Real-time monitoring in VESC Tool](/assets/propeller/VESCTool_monitoring.png)
+
+## Try Simulation and Control with the Propeller Module
+
+To simulate a propeller-based ATMOS and run an MPC controller, follow the [Simulation guide](/software_pages/Simulation/). In `px4_launch`, set the vehicle's `model` to `gz_atmos_dual` (this model includes both thrusters and propellers).
+
+Start [PX4-MPC](https://github.com/DISCOWER/px4-mpc) in propeller actuation mode. Replace `ns` with the robot's namespace:
+
+```bash
+ros2 launch px4_mpc mpc_spacecraft_launch.py namespace:=ns mode:=propeller
+```

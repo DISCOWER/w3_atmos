@@ -95,4 +95,9 @@ The hardware is now being mimicked in software!
 
 ## Try Control
 
-In the [PX4-MPC](https://github.com/DISCOWER/px4-mpc) repository, we made available a few nonlinear model predictive controller examples for the spacecraft model. We encourage you to follow the steps there provided and try controlling ATMOS!
+In the [PX4-MPC](https://github.com/DISCOWER/px4-mpc) repository, we provide a few nonlinear model predictive controller examples for the spacecraft model. We encourage you to follow the steps there provided and try controlling ATMOS!
+
+<img src="/assets/images/px4_mpc_sample.gif"
+     alt="ATMOS moving between setpoint poses in Gazebo with PX4-MPC"
+     width="720"
+     style="display: block; margin: 0 auto;">
