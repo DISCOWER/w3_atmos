@@ -1,14 +1,7 @@
 <!DOCTYPE HTML>
 <html lang="en" >
     <head>
-
         {%- include head.html -%}
-
-        {% if page.collection == "misc_pages" %}
-            {% assign ordered_posts = site.misc_pages | where_exp: "item", "item.order_no >= 0" | sort: "order_no" %}
-        {% else %}
-            {% assign ordered_posts = site.module_pages | where_exp: "item", "item.order_no >= 0" | sort: "order_no" %}
-        {% endif %}
         {% assign current_index = -1 %}
         {% for ordered_post in ordered_posts %}
             {% if ordered_post.url == page.url %}
