@@ -11,9 +11,9 @@ This guide outlines the firmware setup process of the ATMOS Freeflyers' onboard 
 
 We use PX4 Autopilot as the firmware for the Pixhawk 6X Mini, openly available here: [PX4 at GitHub](https://github.com/PX4/PX4-Autopilot). To begin, clone the PX4 repository to your local machine:
 
-1. Clone the PX4 repository to your local machine:
+1. Clone our PX4 fork to your local machine:
    ```bash
-   git clone git@github.com:PX4/PX4-Autopilot.git --recursive
+   git clone git@github.com:DISCOWER/PX4-Autopilot.git --recursive
    ```
 
 2. Navigate to the cloned `PX4-Autopilot` directory and install the required packages:
@@ -25,9 +25,9 @@ We use PX4 Autopilot as the firmware for the Pixhawk 6X Mini, openly available h
 3. Build PX4 messages for ROS 2.  
    To communicate with the Pixhawk via ROS 2, you need its PX4 messages (available here: [PX4-msgs at GitHub](https://github.com/PX4/px4_msgs)) on your local machine.
    ```bash
-   mkdir -p ~/px4_ws/src/
-   cd ~/px4_ws/src/
-   git clone git@github.com:PX4/px4_msgs.git
+   mkdir -p ~/px4_ws/src
+   cd ~/px4_ws/src
+   git clone git@github.com:DISCOWER/px4_msgs.git
    cd ~/px4_ws
    colcon build
    source install/setup.bash 

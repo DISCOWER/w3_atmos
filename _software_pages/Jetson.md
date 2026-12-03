@@ -47,7 +47,7 @@ Here we provide an example of a workspace setup for the PX4 communication and th
    ```bash
    mkdir -p ~/atmos_ws/src/
    cd ~/atmos_ws/src/
-   git clone git@github.com:PX4/px4_msgs.git
+   git clone git@github.com:DISCOWER/px4_msgs.git
    git clone git@github.com:DISCOWER/srl_vehicle_mocap_odom.git
    cd ~/atmos_ws
    colcon build

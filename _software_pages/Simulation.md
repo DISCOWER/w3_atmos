@@ -13,17 +13,43 @@ Before starting, ensure PX4 Autopilot is set up on your local machine as outline
 
 The FreeFlyers with PX4 controller can be simulated using Gazebo. Gazebo should have been installed when setting up required packages for `PX4-Autopilot`. If not, installation instructions for Gazebo can be found [here](https://gazebosim.org/docs/harmonic/install_ubuntu/).
 
-With Gazebo installed, navigate to your local PX4 Autopilot directory and run the simulation:
+With Gazebo installed, navigate to your local PX4 Autopilot directory and build PX4 SITL configured for *spacecraft*:
 
 ```bash
-make px4_sitl_spacecraft gz_atmos
+make px4_sitl_spacecraft
 ```
 
-Optionally, to run with ROS 2 namespace:
+Run the simulation from the PX4 directory:
 
 ```bash
 PX4_UXRCE_DDS_NS=<namespace> make px4_sitl_spacecraft gz_atmos
 ```
+
+*PX4_UXRCE_DDS_NS* can be skipped if no namespace is needed.
+
+To launch with a specific Gazebo world, e.g., `kthspacelab` (KTH Space Robotics Laboratory), append it to the launch argument:
+
+```bash
+PX4_UXRCE_DDS_NS=<namespace> make px4_sitl_spacecraft gz_atmos_kthspacelab
+```
+
+**PX4_Launch**
+
+To make the process of setting up and launching the simulation easier, we recommend our [PX4 SITL launcher](https://github.com/DISCOWER/px4_launch). Clone it and set `PX4_Autopilot_Dir` to your PX4 Autopilot directory:
+
+```bash
+git clone https://github.com/DISCOWER/px4_launch.git
+export PX4_Autopilot_Dir=<Your PX4-Autopilot Path>
+```
+
+Configure `launch_px4_sitl.py`, then run the simulation:
+
+```bash
+cd px4_launch
+./launch_px4_sitl.py
+```
+
+The launcher also supports launching multiple PX4 SITL vehicles in a single simulation instance.
 
 ## Running Micro-XRCE-DDS-Agent Locally
 
@@ -35,30 +61,38 @@ Install Micro-XRCE-DDS-Agent from snap-store:
 sudo snap install micro-xrce-dds-agent --edge
 ```
 
-Once installed, connect to the PX4 by running:
+Once installed, connect the Micro-XRCE-DDS-Agent to the PX4-SITL:
 
-- **For Ethernet and Simulator connections:**
 ```bash
 micro-xrce-dds-agent udp4 -p 8888
-```
-- **For Serial connections:**
-```bash
-micro-xrce-dds-agent serial --dev <serial-port>
 ```
 
 ## Subscribe to topics
 
-Similarly to the hardware version, you should now see the SITL topics being published in ROS 2:
+Similarly to the hardware version, you should now see the topics being published in ROS 2:
 ```bash
 ros2 topic list
-ros2 topic echo /fmu/out/vehicle_attitude
 ```
-Make sure you have sourced the PX4-msgs before publishing and subscribing.
+
+Same as for the Onboard Computer Setup, your computer needs to build and source `px4_msgs` to subscribe and publish to PX4's ROS 2 messages:
+```bash
+mkdir -p ~/px4_ws/src
+cd ~/px4_ws/src
+git clone git@github.com:DISCOWER/px4_msgs.git
+cd ~/px4_ws
+colcon build
+source install/setup.bash
+```
+
+Source the workspace in each terminal where you use `px4_msgs`. To do this automatically in new terminals, add `source ~/px4_ws/install/setup.bash` to your `~/.bashrc`.
+
+Test it:
+```bash
+ros2 topic echo /<ns>/fmu/out/vehicle_odometry
+```
 
 The hardware is now being mimicked in software!
 
 ## Try Control
 
 In the [PX4-MPC](https://github.com/DISCOWER/px4-mpc) repository, we made available a few nonlinear model predictive controller examples for the spacecraft model. We encourage you to follow the steps there provided and try controlling ATMOS!
-
-<!-- TODO: Add multi-agent simulation, maybe as launch files in PX4-MPC? -->
