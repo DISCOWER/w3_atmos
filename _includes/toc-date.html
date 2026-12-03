@@ -63,7 +63,7 @@
                 {% assign collection = site.collections | where: "label", label | first %}
                 {% if collection.output %}
                     {% assign all_posts = site[label] %}
-                    {% if label == "module_pages" or label == "software_pages" %}
+                    {% if label == "module_pages" or label == "software_pages" or label == "misc_pages" %}
                         {% assign ordered_posts = all_posts | where_exp: "item", "item.order_no >= 0" | sort: "order_no" %}
                     {% else %}
                         {% assign ordered_posts = all_posts %}
