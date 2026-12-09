@@ -3,7 +3,7 @@ title: Pixhawk Setup
 author: Elias Krantz
 date: 2025-02-03
 layout: software-page
-order_no: 1
+order_no: 0
 ---
 This guide outlines the firmware setup process of the ATMOS Freeflyers' onboard microcontroller, the Pixhawk 6X Mini.
 

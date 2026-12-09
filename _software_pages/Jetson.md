@@ -3,7 +3,7 @@ title: Onboard Computer Setup
 author: Pedro Roque
 date: 2025-02-04
 layout: software-page
-order_no: 3
+order_no: 1
 ---
 Setup routine and scripts for the ATMOS free-flyers' onboard computers (OBC). For ATMOS, we consider the NVIDIA Jetson Orin NX as the OBC, but these instructions can be roughly follower for other Ubuntu 22.04 OBCs.
 
