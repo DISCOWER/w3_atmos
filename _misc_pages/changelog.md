@@ -2,7 +2,7 @@
 title: Changelog
 author: Elias Krantz
 date: 2026-11-24
-order_no: 0
+order_no: 2
 category: Jekyll
 layout: post
 ---

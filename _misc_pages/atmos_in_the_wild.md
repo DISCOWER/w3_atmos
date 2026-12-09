@@ -2,7 +2,7 @@
 title: ATMOS in the Wild
 author: Pedro Roque
 date: 2022-02-04
-order_no: 1
+order_no: 0
 category: Jekyll
 layout: post
 ---
@@ -85,26 +85,72 @@ layout: post
 
 <div style="height: 30px;"></div>
 
-On this page, you find a collection of laboratories using ATMOS and/or PX4Space. Below you can see the platforms used in each laboratory.
+This page showcases research groups and projects using ATMOS or PX4Space, along with examples of the platforms they use or are developing.
 
 ## KTH Royal Institute of Technology
-At KTH's Space Robotics Laboratory, ATMOS is the platform currently being used:
+At the [KTH Space Robotics Laboratory](https://www.kth.se/en/sci/centra/rymdcenter/rymdteknik/rymdrobotiklabbet-1.1387635), ATMOS is used for ground-based space robotics and spacecraft autonomy research. ATMOS was developed here through the [DISCOWER](https://discower.io) project.
 
 <script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
-<model-viewer src="/3D/full_assy_pegboard_wild.glb" 
-              alt="A 3D model" 
-              ar 
-              auto-rotate 
-              camera-controls 
-              shadow-intensity="1">
-</model-viewer>
-
 <style>
-model-viewer { width: 100%; height: 500px; background-color: var(background-color, #ffffff); }
+.kth-platform-showcase {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 16px;
+  align-items: center;
+  margin: 16px 0 30px;
+}
+
+.kth-platform-showcase figure {
+  margin: 0;
+}
+
+.kth-platform-showcase img {
+  display: block;
+  width: 100%;
+  height: 350px;
+  object-fit: cover;
+}
+
+.kth-platform-showcase model-viewer {
+  display: block;
+  width: 100%;
+  height: 350px;
+  background-color: var(--background-color, #ffffff);
+}
+
+@media (max-width: 760px) {
+  .kth-platform-showcase {
+    grid-template-columns: 1fr;
+  }
+
+  .kth-platform-showcase img {
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: contain;
+  }
+
+  .kth-platform-showcase model-viewer {
+    height: auto;
+    aspect-ratio: 4 / 3;
+  }
+}
 </style>
 
+<div class="kth-platform-showcase">
+  <figure>
+    <img src="/assets/images/Three_ATMOS_at_SRL.jpg" alt="Three ATMOS free-flyers at the KTH Space Robotics Laboratory" loading="lazy">
+  </figure>
+  <model-viewer src="/3D/full_assy_pegboard_wild.glb"
+                alt="Interactive 3D model of an ATMOS free-flyer"
+                ar
+                auto-rotate
+                camera-controls
+                shadow-intensity="1">
+  </model-viewer>
+</div>
+
 ## University of Southern California
-At USC's Laboratory for Autonomous Systems in Exploration and Robotics (LASER) led by [Keenan Albee](https://albee.github.io), starting in Summer 2025, ATMOS will be used for multi-agent controls:
+The Laboratory for Autonomous Systems in Exploration and Robotics (LASER) at USC, led by [Keenan Albee](https://albee.github.io), plans to use ATMOS for multi-agent control research.
 
 <script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
 <model-viewer src="/3D/full_assy.glb" 
@@ -116,11 +162,11 @@ At USC's Laboratory for Autonomous Systems in Exploration and Robotics (LASER) l
 </model-viewer>
 
 <style>
-model-viewer { width: 100%; height: 500px; background-color: var(background-color, #ffffff); }
+model-viewer { width: 100%; height: 350px; background-color: var(background-color, #ffffff); }
 </style>
 
 ## New York University
-At NYU's Riviere Robot Lab (RRL) led by [Ben Riviere](https://sites.google.com/view/riviere-robot-lab/home), starting in Autumn 2025, ATMOS will be used for multi-agent controls and artificial intelligence research:
+The Riviere Robot Lab (RRL) at NYU, led by [Ben Riviere](https://sites.google.com/view/riviere-robot-lab/home), plans to use ATMOS for research on multi-agent control and artificial intelligence.
 
 <script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
 <model-viewer src="/3D/full_assy.glb" 
@@ -132,11 +178,11 @@ At NYU's Riviere Robot Lab (RRL) led by [Ben Riviere](https://sites.google.com/v
 </model-viewer>
 
 <style>
-model-viewer { width: 100%; height: 500px; background-color: var(background-color, #ffffff); }
+model-viewer { width: 100%; height: 350px; background-color: var(background-color, #ffffff); }
 </style>
 
 ## Massachusetts Institute of Technology
-At MIT's Astrodynamics, Space Robotics, and Controls Lab [(ARCLab)](https://aeroastro.mit.edu/arclab/) led by [Richard Linares](https://aeroastro.mit.edu/people/richard-linares/), ATMOS will be used for astrodynamics and controls research:
+MIT's [Astrodynamics, Space Robotics, and Controls Lab (ARCLab)](https://aeroastro.mit.edu/arclab/), led by [Richard Linares](https://aeroastro.mit.edu/people/richard-linares/), plans to use ATMOS for astrodynamics and control research.
 
 <script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
 <model-viewer src="/3D/full_assy.glb" 
@@ -148,11 +194,11 @@ At MIT's Astrodynamics, Space Robotics, and Controls Lab [(ARCLab)](https://aero
 </model-viewer>
 
 <style>
-model-viewer { width: 100%; height: 500px; background-color: var(background-color, #ffffff); }
+model-viewer { width: 100%; height: 350px; background-color: var(background-color, #ffffff); }
 </style>
 
 ## University of Illinois Urbana-Champaign
-At UIUC's Space Sustainability and Autonomy Lab [(SSA Lab)](https://lab.minduliw.com) led by the incoming [Minduli Wijayatunga](https://www.minduliw.com/), ATMOS will be used for developing intelligent and safe autonomy for space operations:
+The [Space Sustainability and Autonomy Lab (SSA Lab)](https://lab.minduliw.com) at UIUC, led by [Minduli Wijayatunga](https://www.minduliw.com/), plans to use ATMOS to develop intelligent and safe autonomy for space operations.
 
 <script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
 <model-viewer src="/3D/full_assy.glb" 
@@ -164,12 +210,12 @@ At UIUC's Space Sustainability and Autonomy Lab [(SSA Lab)](https://lab.minduliw
 </model-viewer>
 
 <style>
-model-viewer { width: 100%; height: 500px; background-color: var(background-color, #ffffff); }
+model-viewer { width: 100%; height: 350px; background-color: var(background-color, #ffffff); }
 </style>
 
 
 ## Icarus Robotics
-At [Icarus Robotics](https://www.icarusrobotics.com/), the ATMOS base is used as a test platform for microgravity robotics, simulating the microgravity dynamics of Icarus free-flyer. Below, we show the base platform used by Icarus.
+At [Icarus Robotics](https://www.icarusrobotics.com/), the ATMOS base serves as a test platform for microgravity robotics, helping simulate the dynamics of the Icarus free-flyer. The model below shows the platform used by Icarus.
 
 <script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
 <model-viewer src="/assets/universities/icarus.glb" 
@@ -181,11 +227,11 @@ At [Icarus Robotics](https://www.icarusrobotics.com/), the ATMOS base is used as
 </model-viewer>
 
 <style>
-model-viewer { width: 100%; height: 500px; background-color: var(background-color, #ffffff); }
+model-viewer { width: 100%; height: 350px; background-color: var(background-color, #ffffff); }
 </style>
 
 ## Instituto Superior Técnico - University of Lisbon
-At IST's Institute for Systems and Robotics, the Space Cobot team led by [Rodrigo Ventura](https://wp.isr.tecnico.ulisboa.pt/rventura/) use PX4Space in the [Space Cobot](https://space-cobot.isr.tecnico.ulisboa.pt/) free-flyer:
+At the Institute for Systems and Robotics at Instituto Superior Técnico, the Space Cobot team, led by [Rodrigo Ventura](https://wp.isr.tecnico.ulisboa.pt/rventura/), uses PX4Space on its [Space Cobot](https://space-cobot.isr.tecnico.ulisboa.pt/) free-flyer.
 
 <script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
 <model-viewer src="/assets/universities/Space Cobot.glb" 
@@ -198,12 +244,11 @@ At IST's Institute for Systems and Robotics, the Space Cobot team led by [Rodrig
 </model-viewer>
 
 <style>
-model-viewer { width: 100%; height: 500px; background-color: var(background-color, #ffffff); }
+model-viewer { width: 100%; height: 350px; background-color: var(background-color, #ffffff); }
 </style>
 
 ## University of Luxembourg
-At UL's Interdisciplinary Centre for Security, Reliability and Trust (SnT), a modified ATMOS is used currently being built for microgravity research in the [SpaceR group](https://wwwen.uni.lu/snt/research/space_research_group), led by
-[Miguel Olivares Mendez](https://www.uni.lu/snt-en/people/miguel-angel-olivares-mendez/):
+At the University of Luxembourg's Interdisciplinary Centre for Security, Reliability and Trust (SnT), the [SpaceR group](https://wwwen.uni.lu/snt/research/space_research_group), led by [Miguel Olivares Mendez](https://www.uni.lu/snt-en/people/miguel-angel-olivares-mendez/), is using modified ATMOS free-flyers for microgravity research.
 
 <script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
 <model-viewer src="/assets/universities/ULXv2.glb" 
@@ -216,5 +261,5 @@ At UL's Interdisciplinary Centre for Security, Reliability and Trust (SnT), a mo
 </model-viewer>
 
 <style>
-model-viewer { width: 100%; height: 500px; background-color: var(background-color, #ffffff); }
+model-viewer { width: 100%; height: 350px; background-color: var(background-color, #ffffff); }
 </style>

@@ -29,6 +29,8 @@ ATMOS (Autonomy Testbed for Multi-purpose Orbiting Systems) is a free-flyer plat
 
 The model above shows the default ATMOS platform. This site provides assembly and setup guides for the free-flyer, including its modular actuation plates and payload bays.
 
+ATMOS is an open-source project that aims to make developing and testing space autonomy more affordable, faster, and easier. If you have built an ATMOS-based platform or developed a modification or addition, we encourage you to share it with the community. See [Contribute](/misc_pages/contribute/) to find out how.
+
 <!-- > ##### ATMOS in Augmented Reality
 >
 > Visualizing this website on Android allows you to see ATMOS in Augmented Reality. Just click the AR button on the 3D model above!
