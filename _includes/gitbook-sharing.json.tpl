@@ -3,12 +3,7 @@
 
                 "google": false,
 
-                "github": true,
-              {% if site.github_username %}
-                "github_link": "https://github.com/{{ site.github_username }}",
-              {% else %}
-                "github_link": "https://github.com",
-              {% endif %}
+                "github": false,
 
                 "telegram": false,
                 "telegram_link": "https://t.me",
@@ -24,5 +19,5 @@
 
                 "weibo": false,
 
-                "all": ["facebook", "google", "twitter", "weibo", "instapaper", "github", "telegram"]
+                "all": ["facebook", "google", "twitter", "weibo", "instapaper", "telegram"]
             },
