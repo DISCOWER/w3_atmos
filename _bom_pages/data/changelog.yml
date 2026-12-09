@@ -1,3 +1,9 @@
+- date: "2026-12-09"
+  changes: |
+    - Expanded the Simulation guide with PX4 SITL launcher instructions and a Docker quick start for running ATMOS with Gazebo, QGroundControl, and PX4-MPC.
+    - Added instructions for simulating and controlling the propeller-module configuration with PX4-MPC.
+    - Added a Contribute page inviting users to share ATMOS designs and improvements through pull requests.
+    - Added a photo and KTH Space Robotics Laboratory details to ATMOS in the Wild.
 - date: "2026-11-24"
   changes: |
     - Updated the 3D models to match the ATMOS platform as built in the KTH Space Robotics Laboratory (without payload attachments and with pegboard-style top cover).
