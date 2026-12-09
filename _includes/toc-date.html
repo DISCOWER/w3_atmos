@@ -24,11 +24,6 @@
     </script>
 
     <nav role="navigation">
-        <div style="padding: 10px;">
-            <a href="{{site.baseurl}}/">
-                <img src="{{site.baseurl}}/assets/discower.png" alt="logo" style="height: auto; width: 100%; max-width: 350px;" href="{{site.baseurl}}/"/>
-            </a>
-        </div>
         <div id="book-search-input" role="search">
             <input type="text" placeholder="Type to search" />
         </div>
@@ -42,6 +37,11 @@
             <li class="chapter" data-level="1.1" data-path="{{site.baseurl}}">
             {% endif %}
                 <a href="{{site.baseurl}}/" onclick="pageScrollToTop(this)">
+                    <svg class="home-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                        <path d="m3 10 9-7 9 7" />
+                        <path d="M5 9v12h14V9" />
+                        <path d="M9.5 21v-7h5v7" />
+                    </svg>
                     {{ site.title | escape }}
                 </a>
                 {% if site.toc.enabled %}
@@ -63,7 +63,7 @@
                 {% assign collection = site.collections | where: "label", label | first %}
                 {% if collection.output %}
                     {% assign all_posts = site[label] %}
-                    {% if label == "module_pages" or label == "software_pages" %}
+                    {% if label == "module_pages" or label == "software_pages" or label == "misc_pages" %}
                         {% assign ordered_posts = all_posts | where_exp: "item", "item.order_no >= 0" | sort: "order_no" %}
                     {% else %}
                         {% assign ordered_posts = all_posts %}

@@ -3,7 +3,7 @@ title: Onboard Computer Setup
 author: Pedro Roque
 date: 2025-02-04
 layout: software-page
-order_no: 3
+order_no: 1
 ---
 Setup routine and scripts for the ATMOS free-flyers' onboard computers (OBC). For ATMOS, we consider the NVIDIA Jetson Orin NX as the OBC, but these instructions can be roughly follower for other Ubuntu 22.04 OBCs.
 
@@ -47,7 +47,7 @@ Here we provide an example of a workspace setup for the PX4 communication and th
    ```bash
    mkdir -p ~/atmos_ws/src/
    cd ~/atmos_ws/src/
-   git clone git@github.com:PX4/px4_msgs.git
+   git clone git@github.com:DISCOWER/px4_msgs.git
    git clone git@github.com:DISCOWER/srl_vehicle_mocap_odom.git
    cd ~/atmos_ws
    colcon build
